@@ -1,0 +1,441 @@
+)
+🟢 Basic Questions (1–10)
+
+Q1. Redis क्या है?
+Ans: Redis एक open-source, in-memory data structure store है, जो database, cache और message broker की तरह काम करता है।
+
+Q2. Redis को NoSQL database क्यों कहा जाता है?
+Ans: क्योंकि Redis key-value based है और schema-less है, यानी इसमें tables/relations नहीं होते।
+
+Q3. Redis में data कैसे store होता है?
+Ans: Redis data को key-value pairs में store करता है। Keys strings होते हैं और values अलग-अलग data structures हो सकते हैं।
+
+Q4. Redis कौन-कौन से data structures support करता है?
+Ans: Strings, Lists, Sets, Sorted Sets (Zsets), Hashes, Streams, Bitmaps, HyperLogLogs।
+
+Q5. Redis fast क्यों है?
+Ans: Redis पूरी तरह RAM (in-memory) पर चलता है और single-threaded event loop model का इस्तेमाल करता है।
+
+Q6. Redis और Memcached में क्या फर्क है?
+Ans:
+
+Redis multiple data structures support करता है, Memcached सिर्फ strings।
+
+Redis persistence support करता है, Memcached नहीं।
+
+Redis replication, clustering और pub/sub support करता है।
+
+Q7. Redis persistence क्या है?
+Ans: Redis memory-based database है, लेकिन persistence (RDB और AOF) के जरिए data disk पर save कर सकता है।
+
+Q8. Redis में default port कौन-सा होता है?
+Ans: 6379
+
+Q9. Redis को किस भाषा में लिखा गया है?
+Ans: C language
+
+Q10. Redis को क्यों "in-memory database" कहा जाता है?
+Ans: क्योंकि data को primary RAM memory में store करता है, disk पर नहीं।
+
+🟡 Intermediate Questions (11–25)
+
+Q11. Redis में Pub/Sub क्या होता है?
+Ans: Publisher/Subscriber model में एक client message publish करता है और दूसरे client उसे subscribe करके consume करते हैं।
+
+Q12. Redis में replication क्या है?
+Ans: Master-Slave architecture जहाँ data master से slave nodes पर replicate होता है।
+
+Q13. Redis clustering क्या है?
+Ans: Redis data को multiple nodes में distribute करता है ताकि scalability और high availability मिले।
+
+Q14. Redis transactions क्या हैं?
+Ans: MULTI, EXEC, DISCARD, WATCH commands के जरिए multiple commands को atomic तरीके से execute किया जाता है।
+
+Q15. Redis में RDB और AOF में difference क्या है?
+Ans:
+
+RDB (Snapshotting): Memory का point-in-time snapshot save करता है।
+
+AOF (Append Only File): हर write operation को log करता है।
+
+Q16. Redis में TTL क्या है?
+Ans: TTL (Time-To-Live) का मतलब है कि किसी key को expire होने के लिए time set किया जा सकता है।
+
+Q17. Redis Sentinel क्या है?
+Ans: Sentinel Redis का monitoring और failover system है, जो master-slave failover handle करता है।
+
+Q18. Redis में eviction policy क्या होती है?
+Ans: जब memory limit exceed हो जाती है तो Redis keys को remove करता है। Policies: volatile-lru, allkeys-lru, volatile-ttl, noeviction आदि।
+
+Q19. Redis में pipeline क्या है?
+Ans: Multiple commands को एक साथ send करके round-trip latency कम करना।
+
+Q20. Redis में sharding क्या है?
+Ans: Data को अलग-अलग Redis nodes में partition/distribute करना।
+
+Q21. Redis की single-threaded nature का फायदा क्या है?
+Ans: Locking का issue नहीं होता, और performance high रहती है।
+
+Q22. Redis में HyperLogLog क्या है?
+Ans: Unique elements count करने का probabilistic data structure।
+
+Q23. Redis में Bitmap क्या होता है?
+Ans: Bits (0 और 1) के रूप में data को efficiently store और manipulate करना।
+
+Q24. Redis streams क्या होते हैं?
+Ans: Redis streams log-based data structure है, जो messaging queues implement करने में काम आता है।
+
+Q25. Redis Lua scripting क्यों support करता है?
+Ans: Atomic operations और complex logic को server-side execute करने के लिए।
+
+🔴 Advanced Questions (26–40)
+
+Q26. Redis की memory optimization कैसे की जा सकती है?
+Ans: Compression, eviction policy tuning, और सही data structure चुनकर।
+
+Q27. Redis में consistency कैसे maintain होती है?
+Ans: Redis eventual consistency model follow करता है, लेकिन replication lag के कारण strict consistency नहीं होती।
+
+Q28. Redis persistence disable करने का फायदा क्या है?
+Ans: Performance बहुत high होती है, लेकिन data loss का risk बढ़ जाता है।
+
+Q29. Redis में connection pooling क्यों use करते हैं?
+Ans: Connections बार-बार open/close करने से बचने और performance बढ़ाने के लिए।
+
+Q30. Redis की performance कैसे monitor कर सकते हैं?
+Ans: INFO, MONITOR, redis-cli --stat, Prometheus + Grafana आदि से।
+
+Q31. Redis में कौन-कौन से security mechanisms हैं?
+Ans: Password authentication, TLS/SSL, firewall configuration, और protected mode।
+
+Q32. Redis में lazy eviction क्या है?
+Ans: Key access करते समय अगर वह expired हो चुकी है, तब remove की जाती है।
+
+Q33. Redis में eager eviction क्या है?
+Ans: Background process expired keys को proactively delete करता है।
+
+Q34. Redis clustering में hash slot क्या है?
+Ans: Redis cluster data को 16384 hash slots में distribute करता है।
+
+Q35. Redis में hot key problem क्या है?
+Ans: जब एक ही key पर बहुत ज़्यादा traffic आता है, जिससे performance degrade होती है।
+
+Q36. Redis में बड़े objects store करने पर क्या समस्या हो सकती है?
+Ans: Memory fragmentation और latency spikes।
+
+Q37. Redis को Java (Spring Boot) में कैसे integrate करते हैं?
+Ans: Jedis, Lettuce या Spring Data Redis का use करके।
+
+Q38. Redis में distributed locks कैसे implement होते हैं?
+Ans: SET key value NX PX <time> command से।
+
+Q39. Redis persistence के लिए hybrid approach क्या है?
+Ans: RDB + AOF दोनों enable करना।
+
+Q40. Redis backup कैसे लेते हैं?
+Ans: SAVE / BGSAVE command या RDB/AOF files copy करके।
+
+🟣 Expert Questions (41–50)
+
+Q41. Redis में SCAN और KEYS में क्या फर्क है?
+Ans: KEYS blocking command है, सारे keys एक साथ लाता है। SCAN incremental और non-blocking है।
+
+Q42. Redis में O(N) complexity वाली commands dangerous क्यों होती हैं?
+Ans: क्योंकि यह बड़ी datasets पर performance degrade कर सकती हैं (जैसे SMEMBERS, LRANGE 0 -1)।
+
+Q43. Redis memory fragmentation क्या है?
+Ans: Memory allocator द्वारा wasted RAM space, जिससे performance degrade होती है।
+
+Q44. Redis में Pub/Sub और Streams में क्या अंतर है?
+Ans: Pub/Sub ephemeral है (missed messages वापस नहीं मिलते), Streams durable होते हैं और consumer groups सपोर्ट करते हैं।
+
+Q45. Redis में GEO commands का use क्या है?
+Ans: Geospatial data (latitude, longitude) store और query करने के लिए।
+
+Q46. Redis में WATCH command का use क्या है?
+Ans: Optimistic locking mechanism के लिए।
+
+Q47. Redis Sentinel और Redis Cluster में क्या अंतर है?
+Ans:
+
+Sentinel सिर्फ failover और monitoring करता है।
+
+Cluster data को partition/distribute भी करता है।
+
+Q48. Redis में lazy free mechanism क्या है?
+Ans: बड़ी keys को asynchronously delete करना।
+
+Q49. Redis में module system क्यों है?
+Ans: External modules के जरिए Redis में नए data structures और commands add करने के लिए।
+
+Q50. Redis को production में deploy करते समय किन बातों का ध्यान रखना चाहिए?
+Ans:
+
+Persistence strategy चुनना
+
+Security enable करना
+
+Proper eviction policy
+
+Monitoring setup
+
+Clustering/Replication
+
+Q1. Redis का full form क्या है?
+Ans: Redis का कोई official full form नहीं है, लेकिन इसे अक्सर Remote Dictionary Server कहा जाता है।
+
+Q2. Redis open-source है या paid?
+Ans: Redis open-source है (BSD license), लेकिन इसका Redis Enterprise commercial version भी available है।
+
+Q3. Redis किस तरह का database है?
+Ans: यह एक Key-Value NoSQL Database है।
+
+Q4. Redis का primary use case क्या है?
+Ans: Caching, session management, pub/sub messaging, leaderboard systems, real-time analytics।
+
+Q5. Redis को install करने के लिए कौन-सी command use होती है (Linux)?
+Ans:sudo apt install redis-server
+
+Q6. Redis service को start/stop कैसे करते हैं?
+Ans:
+
+Start: sudo service redis-server start
+
+Stop: sudo service redis-server stop
+
+Q7. Redis में किसी key की value कैसे set करते हैं?
+Ans: SET mykey "Hello"
+Q8. Redis से किसी key की value कैसे get करते हैं?
+Ans: GET mykey
+Q9. Redis में किसी key को delete करने का command क्या है?
+Ans: DEL mykey
+
+Q10. Redis में किसी key का existence check करने का command क्या है?
+Ans: EXISTS mykey
+
+
+Q11. Redis में किसी key का TTL check करने का command क्या है?
+Ans: TTL mykey
+
+
+Q12. Redis में किसी key का type check करने का command क्या है?
+Ans: TYPE mykey
+
+
+Q13. Redis में list कैसे create करते हैं?
+Ans:
+LPUSH mylist "A"
+LPUSH mylist "B"
+LRANGE mylist 0 -1
+
+
+Q14. Redis में set कैसे create करते हैं?
+Ans:
+SADD myset "A"
+SADD myset "B"
+SMEMBERS myset
+
+
+Q15. Redis में hash कैसे create करते हैं?
+Ans:
+HSET user:1 name "Amit" age "25"
+HGETALL user:1
+
+
+Q16. Redis में sorted set कैसे create करते हैं?
+Ans:
+ZADD scores 100 "Alice"
+ZADD scores 200 "Bob"
+ZRANGE scores 0 -1 WITHSCORES
+
+
+Q17. Redis में सभी keys देखने का command क्या है?
+Ans: KEYS *
+
+
+Q18. Redis में किसी key को rename करने का command क्या है?
+Ans: RENAME oldKey newKey
+
+
+Q19. Redis में किसी key की length check कैसे करते हैं?
+Ans: STRLEN mykey
+
+
+Q20. Redis में किसी key को expire कैसे करते हैं?
+Ans: EXPIRE mykey 60   # 60 seconds
+
+Q1. Redis किस तरह का storage system है – in-memory या disk-based?
+Ans: Redis primarily in-memory है, लेकिन persistence के जरिए disk पर भी data store कर सकता है।
+
+Q2. Redis में किसी key को permanent कैसे बनाते हैं (expire हटाना)?
+Ans: PERSIST mykey
+
+
+Q3. Redis में किसी key का exact expiry time check करने का command क्या है?
+Ans: PEXPIRETIME mykey
+
+
+Q4. Redis में किसी key को increment/decrement कैसे करते हैं?
+Ans:
+INCR counter
+DECR counter
+
+
+Q5. Redis में किसी string key में value append कैसे करते हैं?
+Ans: APPEND mykey "World"
+
+
+Q6. Redis में किसी key को multiple keys के साथ set करने का तरीका क्या है?
+Ans: MSET key1 "A" key2 "B" key3 "C"
+
+
+Q7. Redis में किसी multiple keys की values get कैसे करते हैं?
+Ans: MGET key1 key2 key3
+
+
+Q8. Redis में किसी list के last element को निकालने का command क्या है?
+Ans: RPOP mylist
+
+
+Q9. Redis में किसी list की length check करने का command क्या है?
+Ans: LLEN mylist
+
+
+Q10. Redis में set से कोई random element निकालने का command क्या है?
+Ans: SRANDMEMBER myset
+
+
+Q11. Redis में दो sets का intersection कैसे निकालते हैं?
+Ans: SINTER set1 set2
+
+
+Q12. Redis में दो sets का union कैसे निकालते हैं?
+Ans: SUNION set1 set2
+
+
+Q13. Redis में दो sets का difference कैसे निकालते हैं?
+Ans: SDIFF set1 set2
+
+
+Q14. Redis में hash से किसी specific field की value कैसे लेते हैं?
+Ans: HGET user:1 name
+
+
+Q15. Redis में किसी hash की सभी fields कैसे निकालते हैं?
+Ans: HKEYS user:1
+
+
+Q16. Redis में किसी hash की सभी values कैसे निकालते हैं?
+Ans: HVALS user:1
+
+
+Q17. Redis में sorted set का highest score वाला member कैसे निकालते हैं?
+Ans: ZREVRANGE scores 0 0 WITHSCORES
+
+
+Q18. Redis में किसी sorted set से score के आधार पर members निकालने का तरीका क्या है?
+Ans: ZRANGEBYSCORE scores 100 200
+
+
+Q19. Redis में किसी key को copy करने का तरीका क्या है?
+Ans: COPY sourceKey destinationKey
+
+
+Q20. Redis में किसी client connection की info देखने का command क्या है?
+Ans: CLIENT LIST
+
+Q1. Spring Boot में Redis को integrate क्यों करते हैं?
+Ans: Redis को mainly caching, session management, pub/sub messaging, distributed locks और fast data access के लिए integrate किया जाता है।
+
+Q2. Spring Boot में Redis integration के लिए कौन-सा dependency use होता है?
+Ans:
+<dependency>
+  <groupId>org.springframework.boot</groupId>
+  <artifactId>spring-boot-starter-data-redis</artifactId>
+</dependency>
+
+
+Q3. Spring Boot Redis integration में कौन-सी दो popular clients होते हैं?
+Ans: Jedis
+     Lettuce (default)
+
+Q4. Jedis और Lettuce में क्या अंतर है?
+Ans:
+Jedis blocking और multi-threaded environment में limited है।
+Lettuce non-blocking, thread-safe और scalable है।
+
+Q5. RedisConnectionFactory का use क्या है Spring Boot में?
+Ans: यह Redis connections को manage करता है और Jedis या Lettuce client के जरिए connection provide करता है।
+
+Q6. RedisTemplate क्या है?
+Ans: RedisTemplate<K, V> Redis के साथ interaction करने के लिए Spring द्वारा दिया गया abstraction है (CRUD, pub/sub, transactions)।
+
+Q7. RedisTemplate और StringRedisTemplate में क्या अंतर है?
+Ans:
+RedisTemplate generic है (किसी भी object को store कर सकता है)।
+StringRedisTemplate सिर्फ String keys और values के लिए है।
+
+Q8. Spring Boot में Redis cache कैसे enable करते हैं?
+Ans:
+@SpringBootApplication
+@EnableCaching
+public class MyApp { ... }
+
+
+Q9. Redis cache में किसी method का result store करने के लिए कौन-सा annotation use होता है?
+Ans: @Cacheable
+
+Q10. Spring Boot Redis में @CachePut annotation का use क्या है?
+Ans: Cache को update करने के लिए (जब result DB से लाना हो और cache भी update करना हो)।
+
+Q11. Spring Boot Redis में @CacheEvict का use क्या है?
+Ans: Cache से किसी key/value को remove करने के लिए।
+
+Q12. Redis cache manager को configure करने का तरीका क्या है?
+Ans:
+@Bean
+public RedisCacheManager cacheManager(RedisConnectionFactory factory) {
+   return RedisCacheManager.builder(factory).build();
+}
+
+
+Q13. Spring Boot में Redis session management कैसे enable करते हैं?
+Ans:
+<dependency>
+  <groupId>org.springframework.session</groupId>
+  <artifactId>spring-session-data-redis</artifactId>
+</dependency>
+और config में @EnableRedisHttpSession लगाते हैं।
+
+Q14. Spring Data Redis में Object serialization कैसे handle होती है?
+Ans: Jackson2JsonRedisSerializer या GenericJackson2JsonRedisSerializer का इस्तेमाल करके।
+
+Q15. RedisTemplate में default serialization कौन-सी होती है?
+Ans: JDK Serialization (but commonly इसे JSON serialization से override करते हैं)।
+
+Q16. Spring Boot में Redis pub/sub कैसे implement करते हैं?
+Ans:
+RedisMessageListenerContainer से subscribe करना
+StringRedisTemplate.convertAndSend() से message publish करना
+
+Q17. Spring Boot Redis cache में default TTL कैसे set करते हैं?
+Ans: CacheManager configuration में set किया जाता है:
+RedisCacheConfiguration config = 
+  RedisCacheConfiguration.defaultCacheConfig().entryTtl(Duration.ofMinutes(10));
+
+Q18. Redis में distributed lock Spring Boot से कैसे implement करते हैं?
+Ans: SET key value NX PX timeout का use करके या Redisson library से।
+
+Q19. Spring Boot Redis में cluster configuration कैसे की जाती है?
+Ans: application.yml में cluster nodes define करके:
+spring:
+  redis:
+    cluster:
+      nodes: host1:6379,host2:6379
+
+
+Q20. Spring Boot Redis integration में monitoring/debugging कैसे करते हैं?
+Ans:
+redis-cli से commands run करके
+Spring Actuator endpoints (/actuator/health, /actuator/caches)
+External tools (RedisInsight, Prometheus + Grafana)

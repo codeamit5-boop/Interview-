@@ -1,6 +1,3 @@
-)
-🟢 Basic Questions (1–10)
-
 Q1. Redis क्या है?
 Ans: Redis एक open-source, in-memory data structure store है, जो database, cache और message broker की तरह काम करता है।
 
@@ -17,13 +14,9 @@ Q5. Redis fast क्यों है?
 Ans: Redis पूरी तरह RAM (in-memory) पर चलता है और single-threaded event loop model का इस्तेमाल करता है।
 
 Q6. Redis और Memcached में क्या फर्क है?
-Ans:
-
-Redis multiple data structures support करता है, Memcached सिर्फ strings।
-
-Redis persistence support करता है, Memcached नहीं।
-
-Redis replication, clustering और pub/sub support करता है।
+Ans: Redis multiple data structures support करता है, Memcached सिर्फ strings।
+     Redis persistence support करता है, Memcached नहीं।
+     Redis replication, clustering और pub/sub support करता है।
 
 Q7. Redis persistence क्या है?
 Ans: Redis memory-based database है, लेकिन persistence (RDB और AOF) के जरिए data disk पर save कर सकता है।
@@ -52,11 +45,8 @@ Q14. Redis transactions क्या हैं?
 Ans: MULTI, EXEC, DISCARD, WATCH commands के जरिए multiple commands को atomic तरीके से execute किया जाता है।
 
 Q15. Redis में RDB और AOF में difference क्या है?
-Ans:
-
-RDB (Snapshotting): Memory का point-in-time snapshot save करता है।
-
-AOF (Append Only File): हर write operation को log करता है।
+Ans: RDB (Snapshotting): Memory का point-in-time snapshot save करता है।
+     AOF (Append Only File): हर write operation को log करता है।
 
 Q16. Redis में TTL क्या है?
 Ans: TTL (Time-To-Live) का मतलब है कि किसी key को expire होने के लिए time set किया जा सकता है।
@@ -156,11 +146,8 @@ Q46. Redis में WATCH command का use क्या है?
 Ans: Optimistic locking mechanism के लिए।
 
 Q47. Redis Sentinel और Redis Cluster में क्या अंतर है?
-Ans:
-
-Sentinel सिर्फ failover और monitoring करता है।
-
-Cluster data को partition/distribute भी करता है।
+Ans: Sentinel सिर्फ failover और monitoring करता है।
+     Cluster data को partition/distribute भी करता है।
 
 Q48. Redis में lazy free mechanism क्या है?
 Ans: बड़ी keys को asynchronously delete करना।
@@ -169,99 +156,79 @@ Q49. Redis में module system क्यों है?
 Ans: External modules के जरिए Redis में नए data structures और commands add करने के लिए।
 
 Q50. Redis को production में deploy करते समय किन बातों का ध्यान रखना चाहिए?
-Ans:
+Ans: Persistence strategy चुनना
+     Security enable करना
+     Proper eviction policy
+     Monitoring setup
+     Clustering/Replication
 
-Persistence strategy चुनना
-
-Security enable करना
-
-Proper eviction policy
-
-Monitoring setup
-
-Clustering/Replication
-
-Q1. Redis का full form क्या है?
+Q51. Redis का full form क्या है?
 Ans: Redis का कोई official full form नहीं है, लेकिन इसे अक्सर Remote Dictionary Server कहा जाता है।
 
-Q2. Redis open-source है या paid?
+Q52. Redis open-source है या paid?
 Ans: Redis open-source है (BSD license), लेकिन इसका Redis Enterprise commercial version भी available है।
 
-Q3. Redis किस तरह का database है?
+Q53. Redis किस तरह का database है?
 Ans: यह एक Key-Value NoSQL Database है।
 
-Q4. Redis का primary use case क्या है?
+Q54. Redis का primary use case क्या है?
 Ans: Caching, session management, pub/sub messaging, leaderboard systems, real-time analytics।
 
-Q5. Redis को install करने के लिए कौन-सी command use होती है (Linux)?
-Ans:sudo apt install redis-server
+Q55. Redis को install करने के लिए कौन-सी command use होती है (Linux)?
+Ans: sudo apt install redis-server
 
-Q6. Redis service को start/stop कैसे करते हैं?
-Ans:
+Q56. Redis service को start/stop कैसे करते हैं?
+Ans: Start: sudo service redis-server start
+     Stop: sudo service redis-server stop
 
-Start: sudo service redis-server start
-
-Stop: sudo service redis-server stop
-
-Q7. Redis में किसी key की value कैसे set करते हैं?
+Q57. Redis में किसी key की value कैसे set करते हैं?
 Ans: SET mykey "Hello"
-Q8. Redis से किसी key की value कैसे get करते हैं?
+
+Q58. Redis से किसी key की value कैसे get करते हैं?
 Ans: GET mykey
-Q9. Redis में किसी key को delete करने का command क्या है?
+
+Q59. Redis में किसी key को delete करने का command क्या है?
 Ans: DEL mykey
 
-Q10. Redis में किसी key का existence check करने का command क्या है?
+Q60. Redis में किसी key का existence check करने का command क्या है?
 Ans: EXISTS mykey
 
-
-Q11. Redis में किसी key का TTL check करने का command क्या है?
+Q61. Redis में किसी key का TTL check करने का command क्या है?
 Ans: TTL mykey
 
-
-Q12. Redis में किसी key का type check करने का command क्या है?
+Q62. Redis में किसी key का type check करने का command क्या है?
 Ans: TYPE mykey
 
 
-Q13. Redis में list कैसे create करते हैं?
-Ans:
-LPUSH mylist "A"
-LPUSH mylist "B"
-LRANGE mylist 0 -1
+Q63. Redis में list कैसे create करते हैं?
+Ans: LPUSH mylist "A"
+     LPUSH mylist "B"
+     LRANGE mylist 0 -1
 
+Q64. Redis में set कैसे create करते हैं?
+Ans: SADD myset "A"
+     SADD myset "B"
+     SMEMBERS myset
 
-Q14. Redis में set कैसे create करते हैं?
-Ans:
-SADD myset "A"
-SADD myset "B"
-SMEMBERS myset
+Q65. Redis में hash कैसे create करते हैं?
+Ans: HSET user:1 name "Amit" age "25"
+     HGETALL user:1
 
+Q66. Redis में sorted set कैसे create करते हैं?
+Ans: ZADD scores 100 "Alice"
+     ZADD scores 200 "Bob"
+     ZRANGE scores 0 -1 WITHSCORES
 
-Q15. Redis में hash कैसे create करते हैं?
-Ans:
-HSET user:1 name "Amit" age "25"
-HGETALL user:1
-
-
-Q16. Redis में sorted set कैसे create करते हैं?
-Ans:
-ZADD scores 100 "Alice"
-ZADD scores 200 "Bob"
-ZRANGE scores 0 -1 WITHSCORES
-
-
-Q17. Redis में सभी keys देखने का command क्या है?
+Q67. Redis में सभी keys देखने का command क्या है?
 Ans: KEYS *
 
-
-Q18. Redis में किसी key को rename करने का command क्या है?
+Q68. Redis में किसी key को rename करने का command क्या है?
 Ans: RENAME oldKey newKey
 
-
-Q19. Redis में किसी key की length check कैसे करते हैं?
+Q69. Redis में किसी key की length check कैसे करते हैं?
 Ans: STRLEN mykey
 
-
-Q20. Redis में किसी key को expire कैसे करते हैं?
+Q70. Redis में किसी key को expire कैसे करते हैं?
 Ans: EXPIRE mykey 60   # 60 seconds
 
 Q1. Redis किस तरह का storage system है – in-memory या disk-based?
